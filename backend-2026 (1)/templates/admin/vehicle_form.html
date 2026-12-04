@@ -1,0 +1,87 @@
+{% extends "admin/base.html" %} {% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Add Vehicle</h2>
+        <p class="text-muted">Register a new vehicle to your fleet.</p>
+    </div>
+</div>
+
+{% with messages = get_flashed_messages() %} {% if messages %}
+<div class="alert alert-info border-0 shadow-sm rounded-3 mb-4">
+    <i class="material-icons-outlined" style="vertical-align: middle; margin-right: 5px;">info</i>
+    {{ messages[0] }}
+</div>
+{% endif %} {% endwith %}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+        <form action="{{ url_for('new_vehicle') }}" method="POST">
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label for="vehicle_name" class="form-label text-muted small fw-bold">Vehicle Name</label>
+                    <input type="text" class="form-control" id="vehicle_name" name="vehicle_name"
+                        placeholder="e.g. Delivery Van 1" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="vehicle_number" class="form-label text-muted small fw-bold">Vehicle Number</label>
+                    <input type="text" class="form-control" id="vehicle_number" name="vehicle_number"
+                        placeholder="e.g. KL-01-AB-1234" required>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label for="vehicle_type" class="form-label text-muted small fw-bold">Vehicle Type</label>
+                    <select class="form-select" id="vehicle_type" name="vehicle_type" required>
+                        <option value="">Select Type</option>
+                        <option value="small">Small</option>
+                        <option value="medium">Medium</option>
+                        <option value="heavy">Heavy</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="fuel_type" class="form-label text-muted small fw-bold">Fuel Type</label>
+                    <select class="form-select" id="fuel_type" name="fuel_type" required>
+                        <option value="Petrol">Petrol</option>
+                        <option value="Diesel">Diesel</option>
+                        <option value="Electric">Electric</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label for="mileage" class="form-label text-muted small fw-bold">Average Mileage (km/l)</label>
+                    <input type="number" class="form-control" id="mileage" name="millage" placeholder="e.g. 15"
+                        step="0.1" required>
+                    <small class="text-muted">Enter the average fuel efficiency</small>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="notes" class="form-label text-muted small fw-bold">Notes (Optional)</label>
+                    <textarea class="form-control" id="notes" name="notes" rows="3"
+                        placeholder="Additional information about the vehicle"></textarea>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary shadow-sm px-4">
+                    <i class="material-icons-outlined"
+                        style="vertical-align: middle; font-size: 18px; margin-right: 4px;">save</i>
+                    Save Vehicle
+                </button>
+                <a href="{{ url_for('vehicle_list') }}" class="btn btn-light px-4">
+                    <i class="material-icons-outlined"
+                        style="vertical-align: middle; font-size: 18px; margin-right: 4px;">close</i>
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}

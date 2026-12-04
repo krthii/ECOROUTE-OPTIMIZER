@@ -1,0 +1,12 @@
+Flask
+PyMySQL
+mysql-connector-python
+requests
+pandas
+numpy
+joblib
+scikit-learn
+xgboost
+flask-socketio
+python-socketio
+geopy

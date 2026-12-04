@@ -1,0 +1,121 @@
+{% extends "manager/base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-5">
+    <div>
+        <h2 class="fw-bold mb-1">Overview {% if location_name and location_name != "All Locations" %}<small
+                class="text-muted fs-5">({{ location_name }})</small>{% endif %}</h2>
+        <p class="text-muted">Welcome back, here's what's happening today.</p>
+    </div>
+    <!-- No Add Route Button for Managers -->
+</div>
+
+<!-- Stats Grid -->
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card h-100 p-4">
+            <div class="d-flex justify-content-between align-items-start mb-4">
+                <div class="p-3 bg-primary bg-opacity-10 rounded-3 text-primary">
+                    <i class="material-icons-outlined fs-4">map</i>
+                </div>
+                <span class="badge bg-primary bg-opacity-10 text-primary">Total</span>
+            </div>
+            <h3 class="fw-bold mb-1">Total Routes</h3>
+            <p class="text-muted mb-0 font-monospace">{{ total_routes }}</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 p-4">
+            <div class="d-flex justify-content-between align-items-start mb-4">
+                <div class="p-3 bg-success bg-opacity-10 rounded-3 text-success">
+                    <i class="material-icons-outlined fs-4">local_shipping</i>
+                </div>
+                <span class="badge bg-success bg-opacity-10 text-success">Active</span>
+            </div>
+            <h3 class="fw-bold mb-1">Active Operations</h3>
+            <p class="text-muted mb-0 font-monospace">{{ active_routes }}</p>
+        </div>
+    </div>
+
+
+    <div class="col-md-4">
+        <div class="card h-100 p-4">
+            <div class="d-flex justify-content-between align-items-start mb-4">
+                <div class="p-3 bg-warning bg-opacity-10 rounded-3 text-warning">
+                    <i class="material-icons-outlined fs-4">pending</i>
+                </div>
+                <span class="badge bg-warning bg-opacity-10 text-warning">Pending</span>
+            </div>
+            <h3 class="fw-bold mb-1">Pending Verification</h3>
+            <p class="text-muted mb-0 font-monospace">{{ pending_verification }}</p>
+        </div>
+    </div>
+</div>
+
+<!-- Activity & Charts Section -->
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card h-100">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <span class="fw-bold">Recent Optimization Activity</span>
+                <a href="{{ url_for('route_list') }}" class="btn btn-sm btn-light">View All Routes</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="ps-4">Log ID</th>
+                                <th>Route</th>
+                                <th>Status</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {# Log logic omitted as per admin template or empty #}
+                            <tr>
+                                <td colspan="4" class="text-center py-5">
+                                    <div class="text-muted">
+                                        <i class="material-icons-outlined fs-1 d-block mb-3">insights</i>
+                                        No recent optimization logs.
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <div class="card-header bg-white">
+                <span class="fw-bold">System Status</span>
+            </div>
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="flex-shrink-0">
+                        <span class="material-icons-outlined text-success">check_circle</span>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h6 class="mb-0 fw-bold">Live Tracking</h6>
+                        <small class="text-muted">Operational</small>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <span class="material-icons-outlined text-primary">dns</span>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h6 class="mb-0 fw-bold">Database</h6>
+                        <small class="text-muted">Connected</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "admin/base.html" %} {% block content %}
+
+<div class="p-4" style="min-height: 100vh;">
+
+    <h2 class="mb-4">Add Goods</h2>
+
+    {% with messages = get_flashed_messages() %} {% if messages %}
+    <div class="alert alert-info">
+        {{ messages[0] }}
+    </div>
+    {% endif %} {% endwith %}
+
+    <form action="{{ url_for('new_goods') }}" method="POST" class="w-100">
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label for="vehicle_number" class="form-label">Goods Name</label>
+                <input type="text" class="form-control" id="vehicle_name" name="goods_name" required>
+            </div>
+            <div class="col-md-6">
+                <label for="vehicle_number" class="form-label">weight</label>
+                <input type="text" class="form-control" id="vehicle_number" name="weight" required>
+            </div>
+
+            <div class="col-md-6">
+                <label for="vehicle_type" class="form-label">category</label>
+                <select class="form-select" id="vehicle_type" name="category" required>
+                    <option value="">Select Category</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="furniture">Furniture</option>
+                    <option value="groceries">Groceries</option>
+                    <option value="clothing">Clothing</option>
+                    <option value="medical">Medical Supplies</option>
+                    <option value="other">Other</option>
+                    
+                </select>
+            </div>
+
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label for="capacity" class="form-label">Description</label>
+                <textarea class="form-control" id="goodDescription" name="description" rows="3"></textarea>
+            </div>
+
+
+
+        </div>
+
+        <div class="row mb-4 ">
+            <div class="col-md-6 ">
+                <label for="status " class="form-label ">status</label>
+                <select class="form-select " id="status " name="status" required>
+                                        <option value="available">Available</option>
+                                        <option value="in_transit">In Transit</option>
+                                        <option value="delivered">Delivered</option>
+                </select>
+            </div>
+        </div>
+
+        <button type="submit " class="btn btn-success btn-lg px-5 ">Add Godds</button>
+        <a href="{{ url_for( 'goods_list') }} " class="btn btn-secondary btn-lg ms-2 ">Back to List</a>
+
+    </form>
+
+</div>
+
+{% endblock %}

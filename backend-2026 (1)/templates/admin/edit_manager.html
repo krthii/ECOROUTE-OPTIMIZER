@@ -1,0 +1,88 @@
+{% extends "admin/base.html" %} {% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Edit Warehouse Manager</h2>
+        <p class="text-muted">Update manager details and assignments.</p>
+    </div>
+</div>
+
+{% with messages = get_flashed_messages() %} {% if messages %}
+<div class="alert alert-info border-0 shadow-sm rounded-3 mb-4">
+    <i class="material-icons-outlined" style="vertical-align: middle; margin-right: 5px;">info</i>
+    {{ messages[0] }}
+</div>
+{% endif %} {% endwith %}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+        <form action="{{ url_for('update_warehouse_manager', manager_id=manager.id) }}" method="POST">
+
+            <!-- Personal Info Section -->
+            <h5 class="fw-bold mb-3 text-muted">Personal Information</h5>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label for="name" class="form-label text-muted small fw-bold">Full Name</label>
+                    <input type="text" class="form-control" id="name" name="name" value="{{ manager.name }}" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="phone" class="form-label text-muted small fw-bold">Phone Number</label>
+                    <input type="text" class="form-control" id="phone" name="phone" value="{{ manager.phone }}"
+                        required>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label for="email" class="form-label text-muted small fw-bold">Email Address</label>
+                    <input type="email" class="form-control" id="email" name="email" value="{{ manager.email or '' }}">
+                </div>
+
+                <div class="col-md-6">
+                    <label for="warehouse" class="form-label text-muted small fw-bold">Warehouse Location</label>
+                    <select class="form-select" id="warehouse" name="location_id" required>
+                        <option value="">Select Location</option>
+                        {% for loc in locations %}
+                        <option value="{{ loc.id }}" {% if manager.location_id==loc.id %}selected{% endif %}>{{ loc.name
+                            }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <!-- Login Credentials Section -->
+            <h5 class="fw-bold mb-3 mt-4 text-muted border-top pt-4">Login Credentials</h5>
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label for="username" class="form-label text-muted small fw-bold">Username</label>
+                    <input type="text" class="form-control bg-light" id="username" name="username"
+                        value="{{ manager.username }}" readonly>
+                    <small class="text-muted">Username cannot be changed</small>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="password" class="form-label text-muted small fw-bold">Password (Optional)</label>
+                    <input type="password" class="form-control" id="password" name="password"
+                        placeholder="Leave blank to keep unchanged">
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary shadow-sm px-4">
+                    <i class="material-icons-outlined"
+                        style="vertical-align: middle; font-size: 18px; margin-right: 4px;">save</i>
+                    Update Manager
+                </button>
+                <a href="{{ url_for('manager_list') }}" class="btn btn-light px-4">
+                    <i class="material-icons-outlined"
+                        style="vertical-align: middle; font-size: 18px; margin-right: 4px;">close</i>
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}

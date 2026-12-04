@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success Stories | EcoRoute Optimizer</title>
+    <meta name="description"
+        content="Discover how businesses are transforming their logistics operations with EcoRoute Optimizer. Real results, real impact.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Inter:wght@400;600;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+
+    <style>
+        :root {
+            --bg: #ffffff;
+            --primary: #2563eb;
+            --text: #0a0a0a;
+            --text-muted: #52525b;
+            --border: rgba(0, 0, 0, 0.08);
+            --surface: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navbar */
+        .navbar {
+            padding: 1.25rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.4s ease;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: 'Outfit';
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .logo i {
+            color: var(--primary);
+            width: 24px;
+            height: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text);
+        }
+
+        .btn-nav {
+            padding: 0.6rem 1.4rem;
+            background: var(--text);
+            color: #fff !important;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 60vh;
+            padding: 10rem 6% 4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+        }
+
+        .hero h1 {
+            font-family: 'Outfit';
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -3px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+        }
+
+        /* Section */
+        .section {
+            padding: 5rem 6%;
+        }
+
+        /* Case Study Card */
+        .case-study {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            margin-bottom: 6rem;
+            padding-bottom: 6rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .case-study:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .case-study:nth-child(even) {
+            direction: rtl;
+        }
+
+        .case-study:nth-child(even)>* {
+            direction: ltr;
+        }
+
+        .case-content h2 {
+            font-family: 'Outfit';
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 1rem;
+        }
+
+        .case-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .case-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .case-meta i {
+            color: var(--primary);
+        }
+
+        .case-content p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .case-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+
+        .stat-box {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-box h3 {
+            font-family: 'Outfit';
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-box p {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .case-visual {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, var(--primary) 0%, #1e40af 100%);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .case-visual::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        .case-visual i {
+            color: white;
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            background: var(--text);
+            color: white;
+            padding: 6rem 6%;
+            text-align: center;
+            margin: 5rem 0;
+        }
+
+        .quote-section blockquote {
+            font-family: 'Outfit';
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 700;
+            line-height: 1.4;
+            max-width: 900px;
+            margin: 0 auto 2rem;
+        }
+
+        .quote-author {
+            font-size: 1.1rem;
+            font-weight: 600;
+            opacity: 0.7;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 6%;
+            border-top: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            font-family: 'Outfit';
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.4;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-col a {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--text);
+        }
+
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+
+            .case-study {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .case-study:nth-child(even) {
+                direction: ltr;
+            }
+
+            .case-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="/" class="logo"><i data-lucide="zap"></i> ROUTE</a>
+        <div class="nav-links">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/about" class="nav-link">About</a>
+            <a href="/journeys" class="nav-link active">Journeys</a>
+            <a href="/contact" class="nav-link">Contact</a>
+            <a href="/login" class="btn-nav">Login</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h1>Success Stories<span style="color: var(--primary);">.</span></h1>
+            <p>Real businesses. Real results. Discover how companies are transforming their logistics operations with
+                EcoRoute Optimizer.</p>
+        </section>
+
+        <section class="section">
+            <!-- Case Study 1 -->
+            <div class="case-study">
+                <div class="case-content">
+                    <h2>SwiftDelivery Cuts Costs by 42%</h2>
+                    <div class="case-meta">
+                        <span><i data-lucide="building-2" size="16"></i> E-Commerce Logistics</span>
+                        <span><i data-lucide="map-pin" size="16"></i> Mumbai, India</span>
+                        <span><i data-lucide="truck" size="16"></i> 150 Vehicles</span>
+                    </div>
+                    <p>
+                        SwiftDelivery, a leading e-commerce logistics provider, was struggling with rising fuel costs
+                        and inefficient routing. After implementing EcoRoute Optimizer, they saw immediate improvements
+                        in delivery times and driver satisfaction.
+                    </p>
+                    <p>
+                        "The AI-powered route optimization changed everything. Our drivers are happier, our customers
+                        are happier, and our bottom line has never looked better," says Rajesh Kumar, Operations
+                        Director.
+                    </p>
+                    <div class="case-stats">
+                        <div class="stat-box">
+                            <h3>42%</h3>
+                            <p>Cost Reduction</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>28%</h3>
+                            <p>Faster Deliveries</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>35%</h3>
+                            <p>Fuel Savings</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="case-visual">
+                    <i data-lucide="truck" size="120"></i>
+                </div>
+            </div>
+
+            <!-- Case Study 2 -->
+            <div class="case-study">
+                <div class="case-content">
+                    <h2>FreshFarm Delivers Sustainability</h2>
+                    <div class="case-meta">
+                        <span><i data-lucide="building-2" size="16"></i> Grocery Delivery</span>
+                        <span><i data-lucide="map-pin" size="16"></i> Bangalore, India</span>
+                        <span><i data-lucide="truck" size="16"></i> 80 Vehicles</span>
+                    </div>
+                    <p>
+                        FreshFarm needed to reduce their carbon footprint while maintaining rapid delivery times for
+                        perishable goods. EcoRoute's terrain analysis and weather integration proved crucial for their
+                        success.
+                    </p>
+                    <p>
+                        "We're not just delivering groceries anymore—we're delivering on our sustainability promise.
+                        EcoRoute helped us reduce emissions by 30% while improving on-time delivery rates," explains
+                        Priya Sharma, CEO.
+                    </p>
+                    <div class="case-stats">
+                        <div class="stat-box">
+                            <h3>30%</h3>
+                            <p>Emissions Cut</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>95%</h3>
+                            <p>On-Time Rate</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>50K+</h3>
+                            <p>Daily Deliveries</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="case-visual">
+                    <i data-lucide="leaf" size="120"></i>
+                </div>
+            </div>
+
+            <!-- Case Study 3 -->
+            <div class="case-study">
+                <div class="case-content">
+                    <h2>MediCare Saves Lives Faster</h2>
+                    <div class="case-meta">
+                        <span><i data-lucide="building-2" size="16"></i> Pharmaceutical</span>
+                        <span><i data-lucide="map-pin" size="16"></i> Delhi NCR, India</span>
+                        <span><i data-lucide="truck" size="16"></i> 45 Vehicles</span>
+                    </div>
+                    <p>
+                        MediCare Pharmaceuticals needed reliable, time-sensitive deliveries for critical medications.
+                        EcoRoute's real-time tracking and dynamic ETA updates transformed their emergency response
+                        capabilities.
+                    </p>
+                    <p>
+                        "When minutes matter, EcoRoute delivers. Our emergency medication delivery times dropped by 40%,
+                        and we've received countless thank-you messages from patients and hospitals," says Dr. Amit
+                        Patel, Logistics Head.
+                    </p>
+                    <div class="case-stats">
+                        <div class="stat-box">
+                            <h3>40%</h3>
+                            <p>Faster Response</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>99.8%</h3>
+                            <p>Delivery Success</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>24/7</h3>
+                            <p>Operations</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="case-visual">
+                    <i data-lucide="heart-pulse" size="120"></i>
+                </div>
+            </div>
+
+            <!-- Case Study 4 -->
+            <div class="case-study">
+                <div class="case-content">
+                    <h2>UrbanEats Scales to 10 Cities</h2>
+                    <div class="case-meta">
+                        <span><i data-lucide="building-2" size="16"></i> Food Delivery</span>
+                        <span><i data-lucide="map-pin" size="16"></i> Pan-India</span>
+                        <span><i data-lucide="truck" size="16"></i> 300+ Vehicles</span>
+                    </div>
+                    <p>
+                        UrbanEats was expanding rapidly but struggling with operational complexity across multiple
+                        cities. EcoRoute's multi-depot optimization and driver performance tracking enabled seamless
+                        scaling.
+                    </p>
+                    <p>
+                        "We went from 2 cities to 10 in just 6 months. EcoRoute's platform scaled with us effortlessly.
+                        The AI chatbot alone saved us from hiring 5 additional dispatchers," notes Sneha Reddy, COO.
+                    </p>
+                    <div class="case-stats">
+                        <div class="stat-box">
+                            <h3>10x</h3>
+                            <p>City Expansion</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>25min</h3>
+                            <p>Avg Delivery Time</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>4.8★</h3>
+                            <p>Customer Rating</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="case-visual">
+                    <i data-lucide="utensils" size="120"></i>
+                </div>
+            </div>
+        </section>
+
+        <section class="quote-section">
+            <blockquote>
+                "EcoRoute Optimizer didn't just improve our logistics—it transformed our entire business model. We're
+                now competing with companies 10x our size."
+            </blockquote>
+            <p class="quote-author">— Vikram Singh, Founder, QuickShip Logistics</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo"><i data-lucide="zap"></i> ROUTE</div>
+                <p style="margin-top: 1rem; color: var(--text-muted); font-size: 0.9rem;">Modern logistics for modern
+                    enterprise.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/journeys">Journeys</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Terms</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Social</h4>
+                <ul>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <p style="opacity: 0.4; font-size: 0.8rem; font-weight: 700;">© 2026 ROUTE. ALL SYSTEMS ONLINE.</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        const lenis = new Lenis();
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Animate case studies on scroll
+        gsap.utils.toArray('.case-study').forEach(study => {
+            gsap.from(study, {
+                scrollTrigger: { trigger: study, start: "top 75%" },
+                y: 50, opacity: 0, duration: 1, ease: "power2.out"
+            });
+        });
+    </script>
+</body>
+
+</html>

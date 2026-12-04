@@ -1,0 +1,103 @@
+{% extends "admin/base.html" %} {% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Courier Management</h2>
+        <p class="text-muted">Manage delivery agents and courier personnel.</p>
+    </div>
+    <a href="{{ url_for('new_courier_boy') }}" class="btn btn-primary shadow-sm">
+        <i class="material-icons-outlined" style="vertical-align: middle;">add</i> Add Courier Boy
+    </a>
+</div>
+
+{% with messages = get_flashed_messages() %} {% if messages %}
+<div class="alert alert-info border-0 shadow-sm rounded-3 mb-4">
+    <i class="material-icons-outlined" style="vertical-align: middle; margin-right: 5px;">info</i>
+    {{ messages[0] }}
+</div>
+{% endif %} {% endwith %}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+
+        {% if boys %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4">#</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Username</th>
+                        <th>Status</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for b in boys %}
+                    <tr>
+                        <td class="ps-4 text-muted">{{ loop.index }}</td>
+                        <td><span class="fw-bold text-dark">{{ b.full_name or b.name }}</span></td>
+                        <!-- Changed b.name to b.full_name/b.name fallback -->
+                        <td>{{ b.phone }}</td>
+                        <td><span class="text-muted small">{{ b.email or '-' }}</span></td>
+                        <td>{{ b.username }}</td>
+                        <td><span class="badge bg-success bg-opacity-10 text-success rounded-pill px-3">Active</span>
+                        </td>
+                        <td class="text-end pe-4">
+                            <div class="btn-group">
+                                <a href="{{ url_for('edit_courier_boy', id=b.id) }}"
+                                    class="btn btn-sm btn-light text-muted">
+                                    <i class="material-icons-outlined" style="font-size: 18px;">edit</i>
+                                </a>
+
+                                <button class="btn btn-sm btn-light text-danger" data-bs-toggle="modal"
+                                    data-bs-target="#deleteModal{{ b.id }}">
+                                    <i class="material-icons-outlined" style="font-size: 18px;">delete</i>
+                                </button>
+                            </div>
+
+                            <!-- Delete Modal -->
+                            <div class="modal fade" id="deleteModal{{ b.id }}" tabindex="-1">
+                                <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content">
+                                        <div class="modal-header bg-danger text-white">
+                                            <h5 class="modal-title">Confirm Delete</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            Are you sure you want to delete <b>{{ b.full_name or b.name }}</b>?
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                            <a href="{{ url_for('delete_courier_boy', id=b.id) }}"
+                                                class="btn btn-danger">
+                                                Delete
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+        <div class="text-center py-5">
+            <i class="material-icons-outlined text-muted mb-3" style="font-size: 48px;">person</i>
+            <h4 class="text-muted mb-2">No courier boys found</h4>
+            <p class="text-muted">Start by adding your first courier agent!</p>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+{% endblock %}

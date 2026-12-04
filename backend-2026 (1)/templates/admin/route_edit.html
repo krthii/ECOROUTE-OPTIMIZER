@@ -1,0 +1,128 @@
+{% extends "admin/base.html" %} {% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Edit Assignment #{{ route.id }}</h2>
+        <p class="text-muted">Update route details and assignments.</p>
+    </div>
+</div>
+
+{% with messages = get_flashed_messages() %} {% if messages %}
+<div class="alert alert-info border-0 shadow-sm rounded-3 mb-4">
+    <i class="material-icons-outlined" style="vertical-align: middle; margin-right: 5px;">info</i> {{ messages[0] }}
+</div>
+{% endif %} {% endwith %}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+        <form action="{{ url_for('update_route', id=route.id) }}" method="POST">
+
+            <!-- Location Details -->
+            <h5 class="fw-bold mb-3 text-muted">Route Path</h5>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label for="start_location" class="form-label text-muted small fw-bold">Start Location</label>
+                    <select class="form-select" id="start_location" name="start_location" required>
+                        <option value="">Select Start Point</option>
+                        {% for loc in locations %}
+                        <option value="{{ loc.id }}" {% if route.start_location==loc.id %}selected{% endif %}>{{
+                            loc.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label for="end_location" class="form-label text-muted small fw-bold">End Location</label>
+                    <select class="form-select" id="end_location" name="end_location" required>
+                        <option value="">Select End Point</option>
+                        {% for loc in locations %}
+                        <option value="{{ loc.id }}" {% if route.end_location==loc.id %}selected{% endif %}>{{ loc.name
+                            }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label for="distance" class="form-label text-muted small fw-bold">Distance (km) <span
+                            class="text-muted fw-normal">(optional)</span></label>
+                    <input type="number" step="0.1" min="0" class="form-control" id="distance" name="distance"
+                        value="{{ route.distance }}" placeholder="Auto-calculated if left empty">
+                </div>
+                <div class="col-md-6">
+                    <label for="estimated_time" class="form-label text-muted small fw-bold">Estimated Time (min) <span
+                            class="text-muted fw-normal">(optional)</span></label>
+                    <input type="number" min="0" class="form-control" id="estimated_time" name="estimated_time"
+                        value="{{ route.estimated_time }}" placeholder="Auto-calculated if left empty">
+                </div>
+            </div>
+
+            <!-- Assignment Details -->
+            <h5 class="fw-bold mb-3 mt-4 text-muted border-top pt-4">Assignment Resource</h5>
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <label for="agent_id" class="form-label text-muted small fw-bold">Assign Agent</label>
+                    <select class="form-select" id="agent_id" name="agent_id" required>
+                        <option value="">Select Agent</option>
+                        {% for a in agents %}
+                        <option value="{{ a.id }}" {% if route.agent_id==a.id %}selected{% endif %}>{{ a.full_name or
+                            a.username }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="vehicle_id" class="form-label text-muted small fw-bold">Assign Vehicle</label>
+                    <select class="form-select" id="vehicle_id" name="vehicle_id" required>
+                        <option value="">Select Vehicle</option>
+                        {% for v in vehicles %}
+                        <option value="{{ v.id }}" {% if route.vehicle_id==v.id %}selected{% endif %}>{{ v.name }} ({{
+                            v.number }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="goods_id" class="form-label text-muted small fw-bold">Assign Goods</label>
+                    <select class="form-select" id="goods_id" name="goods_id" required>
+                        <option value="">Select Goods</option>
+                        {% for g in goods %}
+                        <option value="{{ g.id }}" {% if route.goods_id==g.id %}selected{% endif %}>{{ g.name }} - {{
+                            g.status }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <label for="status" class="form-label text-muted small fw-bold">Status</label>
+                    <select class="form-select" id="status" name="status">
+                        <option value="assigned" {% if route.status=='assigned' %}selected{% endif %}>Assigned</option>
+                        <option value="in_progress" {% if route.status=='in_progress' %}selected{% endif %}>In Progress
+                        </option>
+                        <option value="completed" {% if route.status=='completed' %}selected{% endif %}>Completed
+                        </option>
+                        <option value="verified" {% if route.status=='verified' %}selected{% endif %}>Verified</option>
+                        <option value="cancelled" {% if route.status=='cancelled' %}selected{% endif %}>Cancelled
+                        </option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary shadow-sm px-4">
+                    <i class="material-icons-outlined"
+                        style="vertical-align: middle; font-size: 18px; margin-right: 4px;">save</i>
+                    Update Route
+                </button>
+                <a href="{{ url_for('route_list') }}" class="btn btn-light px-4">
+                    <i class="material-icons-outlined"
+                        style="vertical-align: middle; font-size: 18px; margin-right: 4px;">close</i>
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}

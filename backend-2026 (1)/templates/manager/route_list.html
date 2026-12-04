@@ -1,0 +1,113 @@
+{% extends "manager/base.html" %} {% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Route & Logistics</h2>
+        <p class="text-muted">Manage active shipments and optimization.</p>
+    </div>
+    <!-- No New Route Button for Manager -->
+</div>
+
+{% with messages = get_flashed_messages() %} {% if messages %}
+<div class="alert alert-info border-0 shadow-sm rounded-3 mb-4">
+    <i class="material-icons-outlined" style="vertical-align: middle; margin-right: 5px;">info</i>
+    {{ messages[0] }}
+</div>
+{% endif %} {% endwith %}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4">Route ID</th>
+                        <th>Path Info</th>
+                        <th>Assigned To</th>
+                        <th>Logistics</th>
+                        <th>Metrics</th>
+                        <th>Status</th>
+                        <!-- Actions Column removed as managers don't edit/delete routes typically, wait, user said "manager only can view". Can they edit? Probably not. I will remove Actions for now or keep View only. -->
+                        <!-- Actually, manager might need to see details. But user said "view the routes". -->
+                        <!-- Access to Edit/Delete should probably be blocked. Admin has Edit/Delete. I will REMOVE actions column for Manager. -->
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in routes %}
+                    {% set badge = 'info' %}
+                    {% if r.status == 'in_progress' %}{% set badge = 'primary' %}{% elif r.status in
+                    ['completed','verified'] %}{% set badge = 'success' %}{% elif r.status == 'cancelled' %}{% set badge
+                    = 'secondary' %}{% endif %}
+
+                    <tr>
+                        <td class="ps-4">
+                            <span class="fw-bold text-dark">#{{ r.id }}</span>
+                            <br>
+                            <span class="text-muted x-small" style="font-size: 11px;">{{ r.created_at }}</span>
+                        </td>
+                        <td>
+                            <div class="d-flex flex-column">
+                                <span class="d-flex align-items-center">
+                                    <i class="material-icons-outlined text-success me-1"
+                                        style="font-size: 14px;">circle</i> {{ r.start_name }}
+                                </span>
+                                <span class="border-start border-2 ms-1 ps-2 my-1"
+                                    style="height: 10px; border-color: #e2e8f0;"></span>
+                                <span class="d-flex align-items-center">
+                                    <i class="material-icons-outlined text-danger me-1"
+                                        style="font-size: 14px;">location_on</i> {{ r.end_name }}
+                                </span>
+                            </div>
+                        </td>
+                        <td>
+                            {% if r.agent_name %}
+                            <div class="d-flex align-items-center">
+                                <div class="user-avatar bg-light text-primary me-2 shadow-sm"
+                                    style="width: 30px; height: 30px; font-size: 12px;">
+                                    {{ r.agent_name[0].upper() }}
+                                </div>
+                                <span class="fw-medium">{{ r.agent_name }}</span>
+                            </div>
+                            {% else %}
+                            <span class="text-muted fst-italic">Unassigned</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <small class="d-block text-muted">Vehicle: <span class="text-dark fw-medium">{{
+                                    r.vehicle_name or '-' }}</span></small>
+                            <small class="d-block text-muted">Goods: <span class="text-dark fw-medium">{{ r.goods_name
+                                    or '-' }}</span></small>
+                        </td>
+                        <td>
+                            {% if r.distance %}
+                            <span class="badge bg-light text-dark border me-1">{{ r.distance }} km</span>
+                            {% endif %}
+                            {% if r.estimated_time %}
+                            <span class="badge bg-light text-dark border">{{ r.estimated_time }} min</span>
+                            {% endif %}
+                            {% if not r.distance and not r.estimated_time %}
+                            <span class="text-muted small">-</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="badge bg-{{ badge }} bg-opacity-10 text-{{ badge }} px-3 py-2 rounded-pill">{{
+                                r.status|capitalize }}</span>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center py-5">
+                            <div class="text-muted">
+                                <i class="material-icons-outlined fs-1 d-block mb-3">map</i>
+                                No routes found for your location.
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | EcoRoute Optimizer</title>
+    <meta name="description"
+        content="Get in touch with EcoRoute Optimizer. We're here to help transform your logistics operations.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Inter:wght@400;600;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg: #ffffff;
+            --primary: #2563eb;
+            --text: #0a0a0a;
+            --text-muted: #52525b;
+            --border: rgba(0, 0, 0, 0.08);
+            --surface: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navbar */
+        .navbar {
+            padding: 1.25rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.4s ease;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: 'Outfit';
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .logo i {
+            color: var(--primary);
+            width: 24px;
+            height: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text);
+        }
+
+        .btn-nav {
+            padding: 0.6rem 1.4rem;
+            background: var(--text);
+            color: #fff !important;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 50vh;
+            padding: 10rem 6% 4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+        }
+
+        .hero h1 {
+            font-family: 'Outfit';
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -3px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 5rem 6%;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 6rem;
+            align-items: start;
+        }
+
+        .contact-info h2 {
+            font-family: 'Outfit';
+            font-size: 2.5rem;
+            font-weight: 900;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 3rem;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: start;
+            gap: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--surface);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .contact-method h3 {
+            font-family: 'Outfit';
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-method p {
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .contact-method a {
+            color: var(--primary);
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+
+        .contact-method a:hover {
+            opacity: 0.7;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: var(--surface);
+            padding: 3.5rem;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            background: white;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Outfit';
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #1e40af;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Map Section */
+        .map-section {
+            padding: 0 6% 5rem;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 450px;
+            background: var(--surface);
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-placeholder {
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .map-placeholder i {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 5rem 6%;
+            background: var(--surface);
+        }
+
+        .faq-section h2 {
+            font-family: 'Outfit';
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .faq-item h3 {
+            font-family: 'Outfit';
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .faq-item p {
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 6%;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            font-family: 'Outfit';
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.4;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-col a {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--text);
+        }
+
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+
+            .contact-section,
+            .faq-grid,
+            .form-row,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="/" class="logo"><i data-lucide="zap"></i> ROUTE</a>
+        <div class="nav-links">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/about" class="nav-link">About</a>
+            <a href="/journeys" class="nav-link">Journeys</a>
+            <a href="/contact" class="nav-link active">Contact</a>
+            <a href="/login" class="btn-nav">Login</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h1>Let's Talk<span style="color: var(--primary);">.</span></h1>
+            <p>Ready to optimize your logistics? Get in touch with our team and discover how EcoRoute can transform your
+                operations.</p>
+        </section>
+
+        <section class="contact-section">
+            <div class="contact-info">
+                <h2>Get in Touch</h2>
+                <p>Whether you're looking to optimize your fleet, reduce costs, or scale your operations, our team is
+                    here to help. Reach out and let's start your journey to smarter logistics.</p>
+
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i data-lucide="mail" size="24"></i>
+                        </div>
+                        <div>
+                            <h3>Email Us</h3>
+                            <p><a href="mailto:hello@ecoroute.com">hello@ecoroute.com</a></p>
+                            <p style="font-size: 0.9rem; margin-top: 0.5rem;">We'll respond within 24 hours</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i data-lucide="phone" size="24"></i>
+                        </div>
+                        <div>
+                            <h3>Call Us</h3>
+                            <p><a href="tel:+911234567890">+91 123 456 7890</a></p>
+                            <p style="font-size: 0.9rem; margin-top: 0.5rem;">Mon-Fri, 9 AM - 6 PM IST</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i data-lucide="map-pin" size="24"></i>
+                        </div>
+                        <div>
+                            <h3>Visit Us</h3>
+                            <p>Tech Park, Whitefield<br>Bangalore, Karnataka 560066<br>India</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i data-lucide="message-circle" size="24"></i>
+                        </div>
+                        <div>
+                            <h3>Live Chat</h3>
+                            <p>Available on our platform</p>
+                            <p style="font-size: 0.9rem; margin-top: 0.5rem;"><a href="/login">Login to chat</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="company">Company Name</label>
+                        <input type="text" id="company" name="company">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fleetSize">Fleet Size</label>
+                        <select id="fleetSize" name="fleetSize">
+                            <option value="">Select fleet size</option>
+                            <option value="1-10">1-10 vehicles</option>
+                            <option value="11-50">11-50 vehicles</option>
+                            <option value="51-100">51-100 vehicles</option>
+                            <option value="101-500">101-500 vehicles</option>
+                            <option value="500+">500+ vehicles</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" required
+                            placeholder="Tell us about your logistics challenges..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="map-section">
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <i data-lucide="map" size="64"></i>
+                    <p style="font-size: 1.1rem; font-weight: 600; margin-top: 1rem;">Our Office Location</p>
+                    <p style="font-size: 0.95rem; margin-top: 0.5rem;">Tech Park, Whitefield, Bangalore</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h3>How quickly can we get started?</h3>
+                    <p>Most customers are up and running within 48 hours. Our onboarding team will guide you through
+                        setup, data migration, and driver training.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Do you offer a free trial?</h3>
+                    <p>Yes! We offer a 14-day free trial with full access to all features. No credit card required to
+                        start.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>What kind of support do you provide?</h3>
+                    <p>We offer 24/7 email support, live chat during business hours, and dedicated account managers for
+                        enterprise customers.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Can I integrate with my existing systems?</h3>
+                    <p>Absolutely! We offer REST APIs and pre-built integrations with popular ERP, CRM, and fleet
+                        management systems.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Is my data secure?</h3>
+                    <p>Yes. We use enterprise-grade encryption, comply with GDPR and SOC 2 standards, and store data in
+                        secure cloud infrastructure.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>What's your pricing model?</h3>
+                    <p>We offer flexible per-vehicle/month pricing with volume discounts. Contact us for a custom quote
+                        based on your fleet size.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo"><i data-lucide="zap"></i> ROUTE</div>
+                <p style="margin-top: 1rem; color: var(--text-muted); font-size: 0.9rem;">Modern logistics for modern
+                    enterprise.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/journeys">Journeys</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Terms</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Social</h4>
+                <ul>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <p style="opacity: 0.4; font-size: 0.8rem; font-weight: 700;">© 2026 ROUTE. ALL SYSTEMS ONLINE.</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Form submission handler
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+
+            // Show success message (you can replace this with actual API call)
+            alert('Thank you for your message! We\'ll get back to you within 24 hours.');
+            this.reset();
+
+            // TODO: Send data to backend
+            console.log('Form data:', data);
+        });
+
+        // Animate elements on load
+        gsap.from('.contact-info', { x: -50, opacity: 0, duration: 1, ease: "power2.out" });
+        gsap.from('.contact-form', { x: 50, opacity: 0, duration: 1, delay: 0.2, ease: "power2.out" });
+    </script>
+</body>
+
+</html>

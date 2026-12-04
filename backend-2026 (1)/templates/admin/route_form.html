@@ -1,0 +1,92 @@
+{% extends "admin/base.html" %} {% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Create New Assignment</h2>
+        <p class="text-muted">Assign a route to an agent. Optimization will be handled by the agent app.</p>
+    </div>
+</div>
+
+{% with messages = get_flashed_messages() %} {% if messages %}
+<div class="alert alert-info border-0 shadow-sm rounded-3 mb-4">
+    <i class="material-icons-outlined" style="vertical-align: middle; margin-right: 5px;">info</i> {{ messages[0] }}
+</div>
+{% endif %} {% endwith %}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+        <form action="{{ url_for('new_route') }}" method="POST">
+
+            <!-- Location Details -->
+            <h5 class="fw-bold mb-3 text-muted">Route Path</h5>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label for="start_location" class="form-label text-muted small fw-bold">Start Location</label>
+                    <select class="form-select" id="start_location" name="start_location" required>
+                        <option value="">Select Start Point</option>
+                        {% for loc in locations %}
+                        <option value="{{ loc.id }}">{{ loc.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label for="end_location" class="form-label text-muted small fw-bold">End Location</label>
+                    <select class="form-select" id="end_location" name="end_location" required>
+                        <option value="">Select End Point</option>
+                        {% for loc in locations %}
+                        <option value="{{ loc.id }}">{{ loc.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <!-- Assignment Details -->
+            <h5 class="fw-bold mb-3 mt-4 text-muted border-top pt-4">Assignment Resource</h5>
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <label for="agent_id" class="form-label text-muted small fw-bold">Assign Agent</label>
+                    <select class="form-select" id="agent_id" name="agent_id" required>
+                        <option value="">Select Agent</option>
+                        {% for a in agents %}
+                        <option value="{{ a.id }}">{{ a.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="vehicle_id" class="form-label text-muted small fw-bold">Assign Vehicle</label>
+                    <select class="form-select" id="vehicle_id" name="vehicle_id" required>
+                        <option value="">Select Vehicle</option>
+                        {% for v in vehicles %}
+                        <option value="{{ v.id }}">{{ v.name }} ({{ v.number }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="goods_id" class="form-label text-muted small fw-bold">Assign Goods</label>
+                    <select class="form-select" id="goods_id" name="goods_id" required>
+                        <option value="">Select Goods</option>
+                        {% for g in goods %}
+                        <option value="{{ g.id }}">{{ g.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary shadow-sm px-4">
+                    <i class="material-icons-outlined"
+                        style="vertical-align: middle; font-size: 18px; margin-right: 4px;">alt_route</i>
+                    Assign Route
+                </button>
+                <a href="{{ url_for('route_list') }}" class="btn btn-light px-4">
+                    <i class="material-icons-outlined"
+                        style="vertical-align: middle; font-size: 18px; margin-right: 4px;">close</i>
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}

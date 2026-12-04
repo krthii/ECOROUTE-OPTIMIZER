@@ -1,0 +1,53 @@
+{% extends "admin/horizontal-menu/base.html" %} {% block content %}
+
+<div class="p-4" style="min-height: 100vh;">
+
+    <h2 class="mb-4">Add Courier Boy</h2>
+
+    {% with messages = get_flashed_messages() %} {% if messages %}
+    <div class="alert alert-info">
+        {{ messages[0] }}
+    </div>
+    {% endif %} {% endwith %}
+
+    <form action="{{ url_for('new_courier_boy') }}" method="POST" class="w-100">
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label for="name" class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="name" name="name" required>
+            </div>
+
+            <div class="col-md-6">
+                <label for="phone" class="form-label">Phone Number</label>
+                <input type="text" class="form-control" id="phone" name="phone" required>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label for="vehicle" class="form-label">email</label>
+                <input type="text" class="form-control" name="email" required>
+            </div>
+
+            <div class="col-md-6">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" class="form-control" id="username" name="username" required>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" name="password" required>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success btn-lg px-5">Add Courier Boy</button>
+        <a href="{{ url_for('courier_boys_list') }}" class="btn btn-secondary btn-lg ms-2">Back to List</a>
+
+    </form>
+
+</div>
+
+{% endblock %}
